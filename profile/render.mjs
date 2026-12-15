@@ -2340,39 +2340,37 @@ async function renderProjectCard(config, project, mode, fonts) {
   const textUsed = `${project.name}${project.description}${project.language}${tags.join('')}`;
   const fontCss = await createFontCss(textUsed, fonts.f400, fonts.f700);
 
-  // Animated square mosaic frame — builds itself like the Instagram reference cards
-  const cols = 42;
-  const rows = 12;
-  const pitch = 14;
-  const sq = 11;
-  const ox = 22;
-  const oy = 18;
+  // Clean single-square frame — aligned grid, builds left→right then around
+  const cols = 36;
+  const rows = 9;
+  const pitch = 15.5;
+  const sq = 11.5;
+  const ox = +((width - cols * pitch + (pitch - sq)) / 2).toFixed(1);
+  const oy = 22;
   const mosaic = [];
   const delays = [];
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const edge = r === 0 || c === 0 || r === rows - 1 || c === cols - 1;
-      const nearEdge = r <= 1 || c <= 1 || r >= rows - 2 || c >= cols - 2;
-      if (!nearEdge) continue;
-      const rnd = seededRand(r * 97 + c * 31 + project.name.length);
-      const shade = edge ? (rnd > 0.45 ? 3 : 2) : rnd > 0.7 ? 2 : 1;
-      const bucket = Math.min(23, Math.floor(((r + c) / (rows + cols)) * 24));
-      const x = ox + c * pitch;
-      const y = oy + r * pitch;
-      mosaic.push(
-        `<rect class="pq q${bucket}" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.5" fill="${palette.squares[shade]}" opacity="${edge ? 0.95 : 0.45}"/>`
-      );
-    }
-  }
-  for (let b = 0; b <= 23; b++) {
-    delays.push(`.q${b}{animation-delay:${(b * 0.05).toFixed(2)}s;}`);
+  let step = 0;
+  const pushCell = (r, c, shade) => {
+    const bucket = Math.min(31, step++);
+    const x = +(ox + c * pitch).toFixed(1);
+    const y = +(oy + r * pitch).toFixed(1);
+    mosaic.push(
+      `<rect class="pq q${bucket}" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.2" fill="${palette.squares[shade]}"/>`
+    );
+  };
+  for (let c = 0; c < cols; c++) pushCell(0, c, c % 3 === 0 ? 3 : 2);
+  for (let r = 1; r < rows - 1; r++) pushCell(r, cols - 1, r % 2 === 0 ? 3 : 2);
+  for (let c = cols - 1; c >= 0; c--) pushCell(rows - 1, c, c % 3 === 0 ? 3 : 2);
+  for (let r = rows - 2; r >= 1; r--) pushCell(r, 0, r % 2 === 0 ? 3 : 2);
+  for (let b = 0; b <= 31; b++) {
+    delays.push(`.q${b}{animation-delay:${(b * 0.035).toFixed(2)}s;}`);
   }
 
-  let tagX = 32;
+  let tagX = 40;
   const tagItems = tags
     .map((t) => {
       const tw = t.length * 7.8 + 20;
-      const out = `<rect x="${tagX}" y="138" width="${tw.toFixed(1)}" height="24" rx="6" fill="${palette.accentSoft}" stroke="${palette.border}" stroke-width="1"/><text x="${(tagX + tw / 2).toFixed(1)}" y="154" text-anchor="middle" fill="${palette.accent}" font-size="11.5" font-weight="700">${escXml(t)}</text>`;
+      const out = `<rect x="${tagX}" y="122" width="${tw.toFixed(1)}" height="24" rx="6" fill="${palette.accentSoft}" stroke="${palette.border}" stroke-width="1"/><text x="${(tagX + tw / 2).toFixed(1)}" y="138" text-anchor="middle" fill="${palette.accent}" font-size="11.5" font-weight="700">${escXml(t)}</text>`;
       tagX += tw + 8;
       return out;
     })
@@ -2402,10 +2400,10 @@ ${delays.join('\n')}
 ${cardChrome({ width, height, palette })}
 <g>${mosaic.join('')}</g>
 <g class="copy">
-  <circle cx="38" cy="42" r="5" fill="${palette.accent}"/>
-  <text x="52" y="47" fill="${palette.text}" font-size="17" font-weight="700">${escXml(project.name)}</text>
-  <text x="${width - 32}" y="47" text-anchor="end" fill="${palette.secondary}" font-size="12.5" font-weight="700">${escXml(project.language || '')}</text>
-  <text x="32" y="92" fill="${palette.secondary}" font-size="14">${escXml(project.description || '')}</text>
+  <circle cx="48" cy="52" r="5" fill="${palette.accent}"/>
+  <text x="62" y="57" fill="${palette.text}" font-size="17" font-weight="700">${escXml(project.name)}</text>
+  <text x="${width - 42}" y="57" text-anchor="end" fill="${palette.secondary}" font-size="12.5" font-weight="700">${escXml(project.language || '')}</text>
+  <text x="40" y="92" fill="${palette.secondary}" font-size="14">${escXml(project.description || '')}</text>
   ${tagItems}
 </g>
 `;
@@ -2419,15 +2417,16 @@ async function renderLinkCard(config, link, mode, fonts) {
   const fontCss = await createFontCss(`${link.label}${link.handle || ''}`, fonts.f400, fonts.f700);
   const iconObj = link.icon ? simpleIcons[link.icon] : null;
   const iconColor = iconObj?.hex ? adjustColorForMode(`#${iconObj.hex}`, mode) : palette.accent;
+  // Fixed badge box so GitHub/Telegram/Chrome share the same optical center
   const iconMarkup = iconObj
-    ? `<svg x="26" y="28" width="28" height="28" viewBox="0 0 24 24"><path d="${iconObj.path}" fill="${iconColor}"/></svg>`
-    : `<svg x="26" y="28" width="28" height="28" viewBox="0 0 24 24">${fallbackIconSvg(iconColor)}</svg>`;
+    ? `<g transform="translate(24,26)"><rect width="32" height="32" rx="8" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/><svg x="4" y="4" width="24" height="24" viewBox="0 0 24 24"><path d="${iconObj.path}" fill="${iconColor}"/></svg></g>`
+    : `<g transform="translate(24,26)"><rect width="32" height="32" rx="8" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/><svg x="4" y="4" width="24" height="24" viewBox="0 0 24 24">${fallbackIconSvg(iconColor)}</svg></g>`;
 
   const body = `
 ${cardChrome({ width, height, palette })}
 ${iconMarkup}
-<text x="68" y="41" fill="${palette.text}" font-size="15" font-weight="700">${escXml(link.label)}</text>
-<text x="68" y="61" fill="${palette.secondary}" font-size="12">${escXml(link.handle || '')}</text>
+<text x="68" y="40" fill="${palette.text}" font-size="15" font-weight="700">${escXml(link.label)}</text>
+<text x="68" y="60" fill="${palette.secondary}" font-size="12">${escXml(link.handle || '')}</text>
 `;
   return wrapSvg({ width, height, fontCss, extraCss: '', body, title: link.label });
 }
@@ -2472,6 +2471,13 @@ function buildReadme(config, filenames = {}) {
 
   lines.push(`<p align="center">`);
   lines.push(`  ${pictureTag({ name: 'streak', alt: 'Contribution graph and streaks', filenames })}`);
+  lines.push(`</p>`);
+  lines.push('');
+
+  lines.push(`<p align="center">`);
+  lines.push(
+    `  ${pictureTag({ name: 'scene', alt: 'Starry rainy night hilltop swing mosaic', filenames })}`
+  );
   lines.push(`</p>`);
   lines.push('');
 
@@ -2554,6 +2560,7 @@ async function main() {
       ['stats', await renderStatsCard(config, data, mode, fonts)],
       ['languages', await renderLanguagesCard(config, data, mode, fonts)],
       ['streak', await renderStreakCard(config, data, mode, fonts)],
+      ['scene', await renderRainySwingCard(config, mode, fonts)],
       ['footer', await renderFooterCard(config, mode, fonts)],
     ];
 
