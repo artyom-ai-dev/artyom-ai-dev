@@ -2047,11 +2047,17 @@ async function renderStreakCard(config, data, mode, fonts) {
   const palette = config.theme[mode];
   const cal = data.calendar;
   const weeks = cal.weeks ?? [];
-  const { longest } = cal.streaks;
+  const { current, longest } = cal.streaks;
+  const totalRange = formatDateRange(cal.startDate, cal.endDate);
+  const currentRange =
+    current.count > 0 ? formatDateRange(current.start, current.end) : 'No active streak';
+  const longestRange =
+    longest.count > 0 ? formatDateRange(longest.start, longest.end) : 'No streak recorded';
 
   const textUsed =
-    `streak 52 weeks · seaside ride Sample data Mon Wed Fri Less More ` +
-    MONTHS.join('');
+    `streak 52 weeks · contribution graph Sample data Total Contributions Current Streak Longest Streak Mon Wed Fri Less More days day ` +
+    MONTHS.join('') +
+    `${formatNumber(cal.totalContributions)}${current.count}${longest.count}${totalRange}${currentRange}${longestRange}`;
   const fontCss = await createFontCss(textUsed, fonts.f400, fonts.f700);
 
   // Build longest streak ordered index map for day-by-day lighting
@@ -2145,15 +2151,50 @@ async function renderStreakCard(config, data, mode, fonts) {
     )
     .join('');
 
-  // Right coastal cycling by the sea mosaic panel (replaces the 3 stat boxes)
-  const cyclePanel = buildCoastalCyclePanel(palette, mode, 900, 76, 348, 206);
+  // Right stats panel — same as the Instagram reference (numbers, not seaside art)
+  const panelX = 900;
+  const panelW = 348;
+  const statRows = [
+    {
+      title: 'Total Contributions',
+      value: formatNumber(cal.totalContributions),
+      sub: totalRange,
+      highlight: false,
+    },
+    {
+      title: 'Current Streak',
+      value: `${current.count} ${current.count === 1 ? 'day' : 'days'}`,
+      sub: currentRange,
+      highlight: false,
+    },
+    {
+      title: 'Longest Streak',
+      value: `${longest.count} ${longest.count === 1 ? 'day' : 'days'}`,
+      sub: longestRange,
+      highlight: true,
+    },
+  ];
+
+  const statsPanel = statRows
+    .map((sr, idx) => {
+      const ry = 76 + idx * 72;
+      return `
+  <g class="st s${idx}">
+    <rect x="${panelX}" y="${ry}" width="${panelW}" height="62" rx="10" fill="${sr.highlight ? palette.accentSoft : palette.surface}" stroke="${sr.highlight ? palette.accent : palette.border}" stroke-width="${sr.highlight ? 1.4 : 1}"/>
+    <text x="${panelX + 16}" y="${ry + 24}" fill="${palette.secondary}" font-size="11.5" font-weight="700">${escXml(sr.title)}</text>
+    <text x="${panelX + 16}" y="${ry + 47}" fill="${palette.secondary}" font-size="11">${escXml(sr.sub)}</text>
+    <text x="${panelX + panelW - 16}" y="${ry + 38}" text-anchor="end" fill="${sr.highlight ? palette.accent : palette.text}" font-size="20" font-weight="700">${escXml(sr.value)}</text>
+  </g>`;
+    })
+    .join('\n');
 
   const extraCss = `
 .cal{transform-box:fill-box;transform-origin:center;animation:calIn 14s cubic-bezier(.22,1,.36,1) infinite both;}
 .lst{transform-box:fill-box;transform-origin:center;animation:streakLit 14s cubic-bezier(.22,1,.36,1) infinite both;}
+.st{animation:stIn 14s ease-out infinite both;}
+.s0{animation-delay:.3s;}.s1{animation-delay:.5s;}.s2{animation-delay:.7s;}
 ${weekCss.join('\n')}
 ${streakCss.join('\n')}
-${cyclePanel.css}
 @keyframes calIn{
   0%{opacity:0;transform:scale(.35);}
   5%{opacity:1;transform:scale(1);}
@@ -2169,6 +2210,13 @@ ${cyclePanel.css}
   92%{opacity:0;transform:scale(.5);}
   100%{opacity:0;transform:scale(.5);}
 }
+@keyframes stIn{
+  0%{opacity:0;transform:translateX(8px);}
+  8%{opacity:1;transform:translateX(0);}
+  86%{opacity:1;transform:translateX(0);}
+  93%{opacity:0;transform:translateX(6px);}
+  100%{opacity:0;transform:translateX(8px);}
+}
 `;
 
   const body = `
@@ -2177,17 +2225,16 @@ ${cardChrome({
   height,
   palette,
   label: 'streak',
-  cmd: '52 weeks · seaside ride',
+  cmd: '52 weeks · contribution graph',
   sampleBadge: data.isSample,
 })}
-${cyclePanel.defs}
 ${monthLabels.join('\n')}
 ${dayAxis}
 <g>${dayRects.join('')}</g>
 <text x="${graphX}" y="${legY}" fill="${palette.secondary}" font-size="11">Less</text>
 ${legendSquares}
 <text x="${graphX + 38 + 5 * 16 + 4}" y="${legY}" fill="${palette.secondary}" font-size="11">More</text>
-${cyclePanel.svg}
+${statsPanel}
 `;
 
   return wrapSvg({
@@ -2293,6 +2340,34 @@ async function renderProjectCard(config, project, mode, fonts) {
   const textUsed = `${project.name}${project.description}${project.language}${tags.join('')}`;
   const fontCss = await createFontCss(textUsed, fonts.f400, fonts.f700);
 
+  // Animated square mosaic frame — builds itself like the Instagram reference cards
+  const cols = 42;
+  const rows = 12;
+  const pitch = 14;
+  const sq = 11;
+  const ox = 22;
+  const oy = 18;
+  const mosaic = [];
+  const delays = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const edge = r === 0 || c === 0 || r === rows - 1 || c === cols - 1;
+      const nearEdge = r <= 1 || c <= 1 || r >= rows - 2 || c >= cols - 2;
+      if (!nearEdge) continue;
+      const rnd = seededRand(r * 97 + c * 31 + project.name.length);
+      const shade = edge ? (rnd > 0.45 ? 3 : 2) : rnd > 0.7 ? 2 : 1;
+      const bucket = Math.min(23, Math.floor(((r + c) / (rows + cols)) * 24));
+      const x = ox + c * pitch;
+      const y = oy + r * pitch;
+      mosaic.push(
+        `<rect class="pq q${bucket}" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.5" fill="${palette.squares[shade]}" opacity="${edge ? 0.95 : 0.45}"/>`
+      );
+    }
+  }
+  for (let b = 0; b <= 23; b++) {
+    delays.push(`.q${b}{animation-delay:${(b * 0.05).toFixed(2)}s;}`);
+  }
+
   let tagX = 32;
   const tagItems = tags
     .map((t) => {
@@ -2303,15 +2378,38 @@ async function renderProjectCard(config, project, mode, fonts) {
     })
     .join('');
 
+  const extraCss = `
+.pq{transform-box:fill-box;transform-origin:center;animation:cardSq 12s cubic-bezier(.22,1,.36,1) infinite both;}
+.copy{animation:cardCopy 12s ease-out infinite both;}
+${delays.join('\n')}
+@keyframes cardSq{
+  0%{opacity:0;transform:scale(.2);}
+  7%{opacity:1;transform:scale(1);}
+  84%{opacity:1;transform:scale(1);}
+  92%{opacity:0;transform:scale(.35);}
+  100%{opacity:0;transform:scale(.2);}
+}
+@keyframes cardCopy{
+  0%,8%{opacity:0;transform:translateY(6px);}
+  16%{opacity:1;transform:translateY(0);}
+  84%{opacity:1;transform:translateY(0);}
+  92%{opacity:0;transform:translateY(4px);}
+  100%{opacity:0;transform:translateY(6px);}
+}
+`;
+
   const body = `
 ${cardChrome({ width, height, palette })}
-<circle cx="38" cy="42" r="5" fill="${palette.accent}"/>
-<text x="52" y="47" fill="${palette.text}" font-size="17" font-weight="700">${escXml(project.name)}</text>
-<text x="${width - 32}" y="47" text-anchor="end" fill="${palette.secondary}" font-size="12.5" font-weight="700">${escXml(project.language || '')}</text>
-<text x="32" y="92" fill="${palette.secondary}" font-size="14">${escXml(project.description || '')}</text>
-${tagItems}
+<g>${mosaic.join('')}</g>
+<g class="copy">
+  <circle cx="38" cy="42" r="5" fill="${palette.accent}"/>
+  <text x="52" y="47" fill="${palette.text}" font-size="17" font-weight="700">${escXml(project.name)}</text>
+  <text x="${width - 32}" y="47" text-anchor="end" fill="${palette.secondary}" font-size="12.5" font-weight="700">${escXml(project.language || '')}</text>
+  <text x="32" y="92" fill="${palette.secondary}" font-size="14">${escXml(project.description || '')}</text>
+  ${tagItems}
+</g>
 `;
-  return wrapSvg({ width, height, fontCss, extraCss: '', body, title: project.name });
+  return wrapSvg({ width, height, fontCss, extraCss, body, title: project.name });
 }
 
 async function renderLinkCard(config, link, mode, fonts) {
@@ -2367,13 +2465,13 @@ function buildReadme(config, filenames = {}) {
 
   lines.push(`<p align="center">`);
   lines.push(
-    `  ${pictureTag({ name: 'scene', alt: 'Starry rainy night hilltop swing mosaic', width: '49%', filenames })} ${pictureTag({ name: 'languages', alt: 'Top languages', width: '49%', filenames })}`
+    `  ${pictureTag({ name: 'stats', alt: 'GitHub stats', width: '49%', filenames })} ${pictureTag({ name: 'languages', alt: 'Top languages', width: '49%', filenames })}`
   );
   lines.push(`</p>`);
   lines.push('');
 
   lines.push(`<p align="center">`);
-  lines.push(`  ${pictureTag({ name: 'streak', alt: 'Contribution graph & seaside bicycle mosaic', filenames })}`);
+  lines.push(`  ${pictureTag({ name: 'streak', alt: 'Contribution graph and streaks', filenames })}`);
   lines.push(`</p>`);
   lines.push('');
 
@@ -2453,7 +2551,7 @@ async function main() {
       ['header', await renderHeaderCard(config, mode, avatarGrid, fonts)],
       ['about', await renderAboutCard(config, mode, fonts)],
       ['stack', await renderStackCard(config, mode, fonts)],
-      ['scene', await renderRainySwingCard(config, mode, fonts)],
+      ['stats', await renderStatsCard(config, data, mode, fonts)],
       ['languages', await renderLanguagesCard(config, data, mode, fonts)],
       ['streak', await renderStreakCard(config, data, mode, fonts)],
       ['footer', await renderFooterCard(config, mode, fonts)],

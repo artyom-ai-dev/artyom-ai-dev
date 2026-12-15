@@ -11,11 +11,11 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/scene-dark-cfc8e66.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/scene-light-218c47b.svg"><img alt="Starry rainy night hilltop swing mosaic" src="./profile/cards/scene-dark-cfc8e66.svg" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark-1a12f13.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light-3019f47.svg"><img alt="Top languages" src="./profile/cards/languages-dark-1a12f13.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark-1a267da.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light-36b3103.svg"><img alt="GitHub stats" src="./profile/cards/stats-dark-1a267da.svg" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark-1a12f13.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light-3019f47.svg"><img alt="Top languages" src="./profile/cards/languages-dark-1a12f13.svg" width="49%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark-4fe094d.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light-d547ca7.svg"><img alt="Contribution graph &amp; seaside bicycle mosaic" src="./profile/cards/streak-dark-4fe094d.svg" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark-72ac381.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light-7193daa.svg"><img alt="Contribution graph and streaks" src="./profile/cards/streak-dark-72ac381.svg" width="100%"></picture>
 </p>
 
 <p align="center">
@@ -23,11 +23,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/artyom-ai-dev/portfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-0-dark-fc04127.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-0-light-f8f70b6.svg"><img alt="portfolio" src="./profile/cards/project-0-dark-fc04127.svg" width="49%"></picture></a> <a href="https://github.com/artyom-ai-dev/portfolio/blob/main/cases/01-ai-platform.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-1-dark-66b1131.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-1-light-84ca7bd.svg"><img alt="ai-assistant" src="./profile/cards/project-1-dark-66b1131.svg" width="49%"></picture></a>
+  <a href="https://github.com/artyom-ai-dev/portfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-0-dark-299ed6d.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-0-light-012a2b2.svg"><img alt="portfolio" src="./profile/cards/project-0-dark-299ed6d.svg" width="49%"></picture></a> <a href="https://github.com/artyom-ai-dev/portfolio/blob/main/cases/01-ai-platform.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-1-dark-90fe9bf.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-1-light-0ed9bf0.svg"><img alt="ai-assistant" src="./profile/cards/project-1-dark-90fe9bf.svg" width="49%"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/artyom-ai-dev/portfolio/blob/main/cases/05-drawing-ocr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-2-dark-fef4b79.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-2-light-7daf530.svg"><img alt="drawing-ocr" src="./profile/cards/project-2-dark-fef4b79.svg" width="49%"></picture></a> <a href="https://github.com/artyom-ai-dev/web-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark-4f78e6f.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-3-light-ceaace1.svg"><img alt="web-ai" src="./profile/cards/project-3-dark-4f78e6f.svg" width="49%"></picture></a>
+  <a href="https://github.com/artyom-ai-dev/portfolio/blob/main/cases/05-drawing-ocr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-2-dark-29d5865.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-2-light-b9a3453.svg"><img alt="drawing-ocr" src="./profile/cards/project-2-dark-29d5865.svg" width="49%"></picture></a> <a href="https://github.com/artyom-ai-dev/web-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark-f177033.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-3-light-4df6216.svg"><img alt="web-ai" src="./profile/cards/project-3-dark-f177033.svg" width="49%"></picture></a>
 </p>
 
 <p align="center">
