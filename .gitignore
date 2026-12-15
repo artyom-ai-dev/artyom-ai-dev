@@ -1,0 +1,10 @@
+node_modules/
+.tools/
+_ref/
+*.log
+.DS_Store
+profile/patch-cyrillic.mjs
+profile/createFontCss.snippet.js
+profile/diag.mjs
+profile/run.mjs
+profile/avatar-source.jpg

@@ -1,0 +1,147 @@
+{
+  "username": "artyom-ai-dev",
+  "headerName": "ARTEM",
+  "role": "Fullstack · Backend · Frontend · AI · DevOps",
+  "location": "Hybrid / Remote",
+  "website": "prod-ai-cases.apps.grok.bot",
+  "websiteUrl": "https://prod-ai-cases.apps.grok.bot",
+  "avatar": "profile/avatar.jpg",
+  "avatarCrop": {
+    "zoom": 1.08,
+    "offsetX": 0,
+    "offsetY": -0.02
+  },
+  "about": [
+    {
+      "message": "shipping AI platforms: RAG · agents · OCR · corporate bots",
+      "date": "today"
+    },
+    {
+      "message": "API → UI → Docker/CI — full service, not a notebook demo",
+      "date": "this week"
+    },
+    {
+      "message": "cases: Confluence→Qdrant, meeting STT, drawing OCR, Excel+LLM",
+      "date": "this year"
+    },
+    {
+      "message": "stack: Python · FastAPI · Vue/React · Docker · GitLab CI",
+      "date": "ongoing"
+    },
+    {
+      "message": "open to roles · Fullstack / Python / Applied AI engineer",
+      "date": "now"
+    },
+    {
+      "message": "init: Fullstack engineer · artyom-ai-dev",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "Python", "icon": "siPython" },
+    { "name": "FastAPI", "icon": "siFastapi" },
+    { "name": "Flask", "icon": "siFlask" },
+    { "name": "TypeScript", "icon": "siTypescript" },
+    { "name": "Vue", "icon": "siVuedotjs" },
+    { "name": "React", "icon": "siReact" },
+    { "name": "Next.js", "icon": "siNextdotjs" },
+    { "name": "Vite", "icon": "siVite" },
+    { "name": "Tailwind", "icon": "siTailwindcss" },
+    { "name": "Docker", "icon": "siDocker" },
+    { "name": "PostgreSQL", "icon": "siPostgresql" },
+    { "name": "GitLab", "icon": "siGitlab" },
+    { "name": "PyTorch", "icon": "siPytorch" },
+    { "name": "Linux", "icon": "siLinux" },
+    { "name": "Git", "icon": "siGit" },
+    { "name": "Qdrant", "icon": "siQdrant" }
+  ],
+  "languages": [
+    { "name": "Python", "color": "#3776AB", "percent": 55 },
+    { "name": "TypeScript", "color": "#3178C6", "percent": 22 },
+    { "name": "Vue", "color": "#41B883", "percent": 10 },
+    { "name": "JavaScript", "color": "#F7DF1E", "percent": 7 },
+    { "name": "Shell", "color": "#89E051", "percent": 4 },
+    { "name": "Other", "color": "#8B949E", "percent": 2 }
+  ],
+  "projects": [
+    {
+      "name": "portfolio",
+      "description": "Public case studies: architecture, flows, outcomes — without private code",
+      "language": "Markdown",
+      "url": "https://github.com/artyom-ai-dev/portfolio",
+      "tags": ["AI", "RAG", "OCR"]
+    },
+    {
+      "name": "ai-assistant",
+      "description": "Agents, tool-calling, RAG, meeting protocols, Ollama/GigaChat, Qdrant",
+      "language": "Python",
+      "url": "https://github.com/artyom-ai-dev/portfolio/blob/main/cases/01-ai-platform.md",
+      "tags": ["Agents", "RAG", "FastAPI"]
+    },
+    {
+      "name": "drawing-ocr",
+      "description": "PDF drawing scan → title block / passport / stamp as JSON API",
+      "language": "Python",
+      "url": "https://github.com/artyom-ai-dev/portfolio/blob/main/cases/05-drawing-ocr.md",
+      "tags": ["OCR", "PDF", "ERP"]
+    },
+    {
+      "name": "web-ai",
+      "description": "AI assistant UI: Vue 3 · Vite · Pinia · Naive UI",
+      "language": "Vue",
+      "url": "https://github.com/artyom-ai-dev/web-ai",
+      "tags": ["Vue", "Vite", "UI"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "handle": "prod-ai-cases",
+      "url": "https://prod-ai-cases.apps.grok.bot",
+      "icon": "siGooglechrome"
+    },
+    {
+      "label": "Telegram",
+      "handle": "@tryboth",
+      "url": "https://t.me/tryboth",
+      "icon": "siTelegram"
+    },
+    {
+      "label": "GitHub",
+      "handle": "artyom-ai-dev",
+      "url": "https://github.com/artyom-ai-dev",
+      "icon": "siGithub"
+    },
+    {
+      "label": "Cases",
+      "handle": "portfolio",
+      "url": "https://github.com/artyom-ai-dev/portfolio",
+      "icon": "siGithub"
+    }
+  ],
+  "theme": {
+    "name": "red",
+    "light": {
+      "card": "#FFF5F5",
+      "surface": "#FFE8E8",
+      "border": "#F5C2C2",
+      "text": "#1A0505",
+      "secondary": "#7A3A3A",
+      "accent": "#C41212",
+      "accentSoft": "#FFE0E0",
+      "squares": ["#F5D0D0", "#F0A0A0", "#E05050", "#C41212", "#7A0A0A"],
+      "portrait": ["#F5D0D0", "#F0B0B0", "#E07070", "#D03030", "#C41212", "#8B0000", "#4A0000"]
+    },
+    "dark": {
+      "card": "#0A0000",
+      "surface": "#140000",
+      "border": "#2A0A0A",
+      "text": "#FFD0D0",
+      "secondary": "#B07070",
+      "accent": "#FF2A2A",
+      "accentSoft": "#2A0000",
+      "squares": ["#1A0808", "#3A1010", "#8B1212", "#C41212", "#FF2A2A"],
+      "portrait": ["#1A0808", "#2A0A0A", "#4A1010", "#8B1212", "#C41212", "#FF2A2A", "#FF6B6B"]
+    }
+  }
+}
