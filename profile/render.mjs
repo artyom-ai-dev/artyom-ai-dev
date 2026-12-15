@@ -2094,7 +2094,14 @@ async function renderStreakCard(config, data, mode, fonts) {
     const weekBucket = Math.min(26, Math.floor(wi / 2));
     week.forEach((day, di) => {
       const y = graphY + di * pitch;
-      const baseFill = palette.squares[day.level ?? 0];
+      // GitHub quartile levels crush sparse calendars into near-invisible L1.
+      // Remap by raw count so any active day stays readable on dark red theme.
+      let level = day.level ?? 0;
+      if ((day.count ?? 0) > 0) {
+        const c = day.count;
+        level = c >= 20 ? 4 : c >= 8 ? 3 : c >= 3 ? 2 : 1;
+      }
+      const baseFill = palette.squares[level];
       dayRects.push(
         `<rect class="cal cw${weekBucket}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="2.5" fill="${baseFill}"/>`
       );

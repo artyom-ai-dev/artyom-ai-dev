@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark-d1aa19c.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light-47fa818.svg"><img alt="ARTEM — Fullstack · Backend · Frontend · AI · DevOps" src="./profile/cards/header-dark-d1aa19c.svg" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark-582518e.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light-47fa818.svg"><img alt="ARTEM — Fullstack · Backend · Frontend · AI · DevOps" src="./profile/cards/header-dark-582518e.svg" width="100%"></picture>
 </p>
 
 <p align="center">
@@ -11,11 +11,11 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/scene-dark-9374618.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/scene-light-218c47b.svg"><img alt="Starry rainy night hilltop swing mosaic" src="./profile/cards/scene-dark-9374618.svg" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark-1a12f13.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light-3019f47.svg"><img alt="Top languages" src="./profile/cards/languages-dark-1a12f13.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/scene-dark-cfc8e66.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/scene-light-218c47b.svg"><img alt="Starry rainy night hilltop swing mosaic" src="./profile/cards/scene-dark-cfc8e66.svg" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark-1a12f13.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light-3019f47.svg"><img alt="Top languages" src="./profile/cards/languages-dark-1a12f13.svg" width="49%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark-3d623ed.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light-f577b89.svg"><img alt="Contribution graph &amp; seaside bicycle mosaic" src="./profile/cards/streak-dark-3d623ed.svg" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark-3854f70.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light-a4c6bb4.svg"><img alt="Contribution graph &amp; seaside bicycle mosaic" src="./profile/cards/streak-dark-3854f70.svg" width="100%"></picture>
 </p>
 
 <p align="center">
@@ -35,5 +35,5 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/footer-dark-bb72313.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/footer-light-b9f3353.svg"><img alt="git push origin main — Everything up-to-date" src="./profile/cards/footer-dark-bb72313.svg" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/footer-dark-08aee8b.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/footer-light-b9f3353.svg"><img alt="git push origin main — Everything up-to-date" src="./profile/cards/footer-dark-08aee8b.svg" width="100%"></picture>
 </p>
