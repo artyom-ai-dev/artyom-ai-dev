@@ -2334,43 +2334,53 @@ ${cardChrome({ width, height, palette })}
 
 async function renderProjectCard(config, project, mode, fonts) {
   const width = 630;
-  const height = 190;
+  const height = 210;
   const palette = config.theme[mode];
   const tags = (project.tags ?? []).slice(0, 3);
-  const textUsed = `${project.name}${project.description}${project.language}${tags.join('')}`;
+  const rawDesc = project.description || '';
+  const desc = rawDesc.length > 54 ? `${rawDesc.slice(0, 51).trimEnd()}…` : rawDesc;
+  const textUsed = `${project.name}${desc}${project.language}${tags.join('')}`;
   const fontCss = await createFontCss(textUsed, fonts.f400, fonts.f700);
 
-  // Clean single-square frame — aligned grid, builds left→right then around
-  const cols = 36;
-  const rows = 9;
-  const pitch = 15.5;
-  const sq = 11.5;
+  // Perimeter mosaic with a real inner content box (no overlap with copy)
+  const cols = 32;
+  const rows = 10;
+  const pitch = 17.5;
+  const sq = 12.5;
   const ox = +((width - cols * pitch + (pitch - sq)) / 2).toFixed(1);
-  const oy = 22;
+  const oy = 18;
+  const inset = pitch + 10; // clear of left/right/top/bottom square columns
+  const contentX = +(ox + inset).toFixed(1);
+  const contentRight = +(ox + (cols - 1) * pitch - 10).toFixed(1);
+  const titleY = +(oy + pitch + 22).toFixed(1);
+  const descY = +(titleY + 34).toFixed(1);
+  const tagY = +(oy + (rows - 1) * pitch - 34).toFixed(1);
+  const tagTextY = +(tagY + 16).toFixed(1);
+
   const mosaic = [];
   const delays = [];
   let step = 0;
   const pushCell = (r, c, shade) => {
-    const bucket = Math.min(31, step++);
+    const bucket = Math.min(47, step++);
     const x = +(ox + c * pitch).toFixed(1);
     const y = +(oy + r * pitch).toFixed(1);
     mosaic.push(
-      `<rect class="pq q${bucket}" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.2" fill="${palette.squares[shade]}"/>`
+      `<rect class="pq q${bucket}" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.4" fill="${palette.squares[shade]}"/>`
     );
   };
   for (let c = 0; c < cols; c++) pushCell(0, c, c % 3 === 0 ? 3 : 2);
   for (let r = 1; r < rows - 1; r++) pushCell(r, cols - 1, r % 2 === 0 ? 3 : 2);
   for (let c = cols - 1; c >= 0; c--) pushCell(rows - 1, c, c % 3 === 0 ? 3 : 2);
   for (let r = rows - 2; r >= 1; r--) pushCell(r, 0, r % 2 === 0 ? 3 : 2);
-  for (let b = 0; b <= 31; b++) {
-    delays.push(`.q${b}{animation-delay:${(b * 0.035).toFixed(2)}s;}`);
+  for (let b = 0; b <= 47; b++) {
+    delays.push(`.q${b}{animation-delay:${(b * 0.028).toFixed(2)}s;}`);
   }
 
-  let tagX = 40;
+  let tagX = +contentX;
   const tagItems = tags
     .map((t) => {
       const tw = t.length * 7.8 + 20;
-      const out = `<rect x="${tagX}" y="122" width="${tw.toFixed(1)}" height="24" rx="6" fill="${palette.accentSoft}" stroke="${palette.border}" stroke-width="1"/><text x="${(tagX + tw / 2).toFixed(1)}" y="138" text-anchor="middle" fill="${palette.accent}" font-size="11.5" font-weight="700">${escXml(t)}</text>`;
+      const out = `<rect x="${tagX}" y="${tagY}" width="${tw.toFixed(1)}" height="24" rx="6" fill="${palette.accentSoft}" stroke="${palette.border}" stroke-width="1"/><text x="${(tagX + tw / 2).toFixed(1)}" y="${tagTextY}" text-anchor="middle" fill="${palette.accent}" font-size="11.5" font-weight="700">${escXml(t)}</text>`;
       tagX += tw + 8;
       return out;
     })
@@ -2400,10 +2410,10 @@ ${delays.join('\n')}
 ${cardChrome({ width, height, palette })}
 <g>${mosaic.join('')}</g>
 <g class="copy">
-  <circle cx="48" cy="52" r="5" fill="${palette.accent}"/>
-  <text x="62" y="57" fill="${palette.text}" font-size="17" font-weight="700">${escXml(project.name)}</text>
-  <text x="${width - 42}" y="57" text-anchor="end" fill="${palette.secondary}" font-size="12.5" font-weight="700">${escXml(project.language || '')}</text>
-  <text x="40" y="92" fill="${palette.secondary}" font-size="14">${escXml(project.description || '')}</text>
+  <circle cx="${(+contentX + 8).toFixed(1)}" cy="${(+titleY - 5).toFixed(1)}" r="5" fill="${palette.accent}"/>
+  <text x="${(+contentX + 22).toFixed(1)}" y="${titleY}" fill="${palette.text}" font-size="17" font-weight="700">${escXml(project.name)}</text>
+  <text x="${contentRight}" y="${titleY}" text-anchor="end" fill="${palette.secondary}" font-size="12.5" font-weight="700">${escXml(project.language || '')}</text>
+  <text x="${contentX}" y="${descY}" fill="${palette.secondary}" font-size="13.5">${escXml(desc)}</text>
   ${tagItems}
 </g>
 `;
@@ -2417,16 +2427,23 @@ async function renderLinkCard(config, link, mode, fonts) {
   const fontCss = await createFontCss(`${link.label}${link.handle || ''}`, fonts.f400, fonts.f700);
   const iconObj = link.icon ? simpleIcons[link.icon] : null;
   const iconColor = iconObj?.hex ? adjustColorForMode(`#${iconObj.hex}`, mode) : palette.accent;
-  // Fixed badge box so GitHub/Telegram/Chrome share the same optical center
-  const iconMarkup = iconObj
-    ? `<g transform="translate(24,26)"><rect width="32" height="32" rx="8" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/><svg x="4" y="4" width="24" height="24" viewBox="0 0 24 24"><path d="${iconObj.path}" fill="${iconColor}"/></svg></g>`
-    : `<g transform="translate(24,26)"><rect width="32" height="32" rx="8" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/><svg x="4" y="4" width="24" height="24" viewBox="0 0 24 24">${fallbackIconSvg(iconColor)}</svg></g>`;
+  // Single flat badge + icon (no nested <g> offset quirks); text baselines share one vertical rhythm
+  const badgeX = 22;
+  const badgeY = 26;
+  const badge = 32;
+  const iconPad = 5;
+  const iconSize = badge - iconPad * 2;
+  const textX = badgeX + badge + 12;
+  const iconInner = iconObj
+    ? `<svg x="${badgeX + iconPad}" y="${badgeY + iconPad}" width="${iconSize}" height="${iconSize}" viewBox="0 0 24 24"><path d="${iconObj.path}" fill="${iconColor}"/></svg>`
+    : `<svg x="${badgeX + iconPad}" y="${badgeY + iconPad}" width="${iconSize}" height="${iconSize}" viewBox="0 0 24 24">${fallbackIconSvg(iconColor)}</svg>`;
 
   const body = `
 ${cardChrome({ width, height, palette })}
-${iconMarkup}
-<text x="68" y="40" fill="${palette.text}" font-size="15" font-weight="700">${escXml(link.label)}</text>
-<text x="68" y="60" fill="${palette.secondary}" font-size="12">${escXml(link.handle || '')}</text>
+<rect x="${badgeX}" y="${badgeY}" width="${badge}" height="${badge}" rx="8" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
+${iconInner}
+<text x="${textX}" y="40" fill="${palette.text}" font-size="15" font-weight="700">${escXml(link.label)}</text>
+<text x="${textX}" y="60" fill="${palette.secondary}" font-size="12">${escXml(link.handle || '')}</text>
 `;
   return wrapSvg({ width, height, fontCss, extraCss: '', body, title: link.label });
 }
