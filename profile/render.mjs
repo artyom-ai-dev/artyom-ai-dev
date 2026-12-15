@@ -298,6 +298,8 @@ function cardChrome({ width, height, palette, label, cmd, rightText, sampleBadge
   return items.join('\n');
 }
 
+const PORTRAIT_SIZE = 56;
+
 async function extractAvatarGrid(avatarPath, crop = {}) {
   const fullPath = path.join(ROOT, avatarPath);
   const meta = await sharp(fullPath).metadata();
@@ -308,26 +310,33 @@ async function extractAvatarGrid(avatarPath, crop = {}) {
   const side = Math.round(baseSide / zoom);
   const offsetX = crop.offsetX ?? 0;
   const offsetY = crop.offsetY ?? 0;
+  const size = crop.size ?? PORTRAIT_SIZE;
 
   let left = Math.round((w - side) / 2 + offsetX * baseSide);
   let top = Math.round((h - side) / 2 + offsetY * baseSide);
   left = Math.max(0, Math.min(w - side, left));
   top = Math.max(0, Math.min(h - side, top));
 
+  // Upscale → local contrast → downscale keeps facial edges readable at mosaic size
+  const work = Math.max(size * 4, 224);
   const { data } = await sharp(fullPath)
     .extract({ left, top, width: side, height: side })
-    .resize(40, 40, { kernel: 'lanczos3' })
+    .resize(work, work, { kernel: 'lanczos3' })
+    .modulate({ brightness: 1.12, saturation: 0.2 })
     .greyscale()
-    .normalise({ lower: 3, upper: 97 })
+    .normalise({ lower: 1, upper: 99 })
+    .linear(1.55, -48)
+    .sharpen({ sigma: 1.4, m1: 1.5, m2: 0.8 })
+    .resize(size, size, { kernel: 'lanczos3' })
+    .normalise({ lower: 1, upper: 99 })
     .raw()
     .toBuffer({ resolveWithObject: true });
 
-  // Return 40x40 array of normalized luminance 0..1
   const grid = [];
-  for (let y = 0; y < 40; y++) {
+  for (let y = 0; y < size; y++) {
     const row = [];
-    for (let x = 0; x < 40; x++) {
-      row.push(data[y * 40 + x] / 255);
+    for (let x = 0; x < size; x++) {
+      row.push(data[y * size + x] / 255);
     }
     grid.push(row);
   }
@@ -348,41 +357,40 @@ async function renderHeaderCard(config, mode, avatarGrid, fonts) {
   const textUsed = `${config.role}${locationLine}${name}`;
   const fontCss = await createFontCss(textUsed, fonts.f400, fonts.f700);
 
-  // Portrait 40x40 mosaic on left
-  const pxStart = 42;
-  const pyStart = 40;
-  const cellPitch = 8.5;
-  const cellSize = 7;
+  // Portrait mosaic on left — denser grid + tighter face crop reads much clearer
+  const pSize = avatarGrid.length || PORTRAIT_SIZE;
+  const pxStart = 36;
+  const pyStart = 36;
+  const cellPitch = +(Math.min(6.6, 348 / pSize)).toFixed(2);
+  const cellSize = +(cellPitch - 1.15).toFixed(2);
+  const mid = (pSize - 1) / 2;
   const portraitRects = [];
 
-  for (let r = 0; r < 40; r++) {
-    for (let c = 0; c < 40; c++) {
+  for (let r = 0; r < pSize; r++) {
+    for (let c = 0; c < pSize; c++) {
       const lum = avatarGrid[r][c];
-      // Apply subtle S-curve for stronger facial features & eyes
-      const boosted = Math.max(0, Math.min(1, (lum - 0.06) / 0.88));
-      // Flip luminance between light and dark so portrait always reads clearly as a face
+      // Steeper S-curve so hair / eyes / hands separate from the red code fog
+      const boosted = Math.max(0, Math.min(1, (lum - 0.02) / 0.92));
       let shadeIdx;
       if (mode === 'dark') {
-        // Bright face/eyes -> bright blue (5..6), dark hair/bg -> dark/empty (0..1)
-        const curved = boosted ** 0.92;
-        shadeIdx = Math.min(6, Math.max(0, Math.round(curved * 6)));
+        const curved = Math.pow(boosted, 0.62);
+        shadeIdx = Math.min(6, Math.max(0, Math.round(curved * 6.6)));
       } else {
-        // Dark hair/eyes/outlines -> deep navy (5..6), light skin -> soft pale blue (1..2), brightest -> empty (0)
         const inv = 1 - boosted;
-        const curved = inv ** 0.95;
-        shadeIdx = Math.min(6, Math.max(0, Math.round(curved * 6)));
+        const curved = Math.pow(inv, 0.7);
+        shadeIdx = Math.min(6, Math.max(0, Math.round(curved * 6.6)));
       }
-      // Keep outer-corner pixels subtle empty frame if very dark in dark mode
-      const dx = (c - 19.5) / 20;
-      const dy = (r - 19.5) / 20;
+      const dx = (c - mid) / (pSize * 0.52);
+      const dy = (r - mid) / (pSize * 0.52);
       const dist = Math.hypot(dx, dy);
-      if (dist > 1.18) shadeIdx = 0;
+      if (dist > 1.05) shadeIdx = 0;
+      else if (dist > 0.92) shadeIdx = Math.min(shadeIdx, 1);
 
-      const wave = Math.floor(((r + c) / 78) * 24);
+      const wave = Math.floor(((r + c) / (pSize * 2)) * 24);
       const x = (pxStart + c * cellPitch).toFixed(1);
       const y = (pyStart + r * cellPitch).toFixed(1);
       portraitRects.push(
-        `<rect class="pm w${wave}" x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="1.6" fill="${palette.portrait[shadeIdx]}"/>`
+        `<rect class="pm w${wave}" x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="1.2" fill="${palette.portrait[shadeIdx]}"/>`
       );
     }
   }
@@ -512,7 +520,7 @@ ${waveCss.join('\n')}
 
   const body = `
 ${cardChrome({ width, height, palette })}
-<rect x="${pxStart - 8}" y="${pyStart - 8}" width="${(40 * cellPitch + 14.5).toFixed(1)}" height="${(40 * cellPitch + 14.5).toFixed(1)}" rx="12" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
+<rect x="${pxStart - 8}" y="${pyStart - 8}" width="${(pSize * cellPitch + 14.5).toFixed(1)}" height="${(pSize * cellPitch + 14.5).toFixed(1)}" rx="12" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
 <g>${portraitRects.join('')}</g>
 <g>${gridRects.join('')}</g>
 <g class="meta">
