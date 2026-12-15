@@ -8,3 +8,6 @@ profile/createFontCss.snippet.js
 profile/diag.mjs
 profile/run.mjs
 profile/avatar-source.jpg
+
+profile/preview-*.png
+
