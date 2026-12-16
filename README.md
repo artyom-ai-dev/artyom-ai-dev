@@ -11,11 +11,11 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark-1a267da.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light-36b3103.svg"><img alt="GitHub stats" src="./profile/cards/stats-dark-1a267da.svg" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark-1a12f13.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light-3019f47.svg"><img alt="Top languages" src="./profile/cards/languages-dark-1a12f13.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark-e9fea82.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light-54ad0f8.svg"><img alt="GitHub stats" src="./profile/cards/stats-dark-e9fea82.svg" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark-1a12f13.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light-3019f47.svg"><img alt="Top languages" src="./profile/cards/languages-dark-1a12f13.svg" width="49%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark-72ac381.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light-7193daa.svg"><img alt="Contribution graph and streaks" src="./profile/cards/streak-dark-72ac381.svg" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark-48aef27.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light-876a5ca.svg"><img alt="Contribution graph and streaks" src="./profile/cards/streak-dark-48aef27.svg" width="100%"></picture>
 </p>
 
 <p align="center">
