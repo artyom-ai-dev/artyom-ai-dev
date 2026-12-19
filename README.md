@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark-9ba0761.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light-4b9f82e.svg"><img alt="Contribution graph and streaks" src="./profile/cards/streak-dark-9ba0761.svg" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark-c20d836.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light-81e2706.svg"><img alt="Contribution graph and streaks" src="./profile/cards/streak-dark-c20d836.svg" width="100%"></picture>
 </p>
 
 <p align="center">
